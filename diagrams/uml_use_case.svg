@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 880" font-family="Arial, sans-serif">
+<defs>
+<marker id="open" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L12,6 L0,12" fill="none" stroke="#000000" stroke-width="1.5"/></marker>
+<marker id="comp" viewBox="0 0 20 10" refX="0" refY="5" markerWidth="20" markerHeight="10" orient="auto"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#000000" stroke="#000000"/></marker>
+<marker id="aggr" viewBox="0 0 20 10" refX="0" refY="5" markerWidth="20" markerHeight="10" orient="auto"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#ffffff" stroke="#000000"/></marker>
+</defs>
+<rect x="0" y="0" width="2000" height="880" fill="#ffffff"/>
+<rect x="400" y="40" width="1240" height="810" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1020" y="70" text-anchor="middle" font-size="16" font-weight="bold">Система «ЛигаСпорт»</text>
+<ellipse cx="650" cy="140" rx="125" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="650" y="136" text-anchor="middle" font-size="12" >Зарегистрировать</text>
+<text x="650" y="152" text-anchor="middle" font-size="12" >турнир</text>
+<ellipse cx="650" cy="230" rx="125" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="650" y="226" text-anchor="middle" font-size="12" >Сформировать</text>
+<text x="650" y="242" text-anchor="middle" font-size="12" >календарь матчей</text>
+<ellipse cx="650" cy="320" rx="125" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="650" y="316" text-anchor="middle" font-size="12" >Назначить судью</text>
+<text x="650" y="332" text-anchor="middle" font-size="12" >на матч</text>
+<ellipse cx="650" cy="410" rx="125" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="650" y="406" text-anchor="middle" font-size="12" >Перенести или</text>
+<text x="650" y="422" text-anchor="middle" font-size="12" >отменить матч</text>
+<ellipse cx="650" cy="520" rx="125" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="650" y="516" text-anchor="middle" font-size="12" >Утвердить итоговый</text>
+<text x="650" y="532" text-anchor="middle" font-size="12" >протокол матча</text>
+<ellipse cx="650" cy="630" rx="125" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="650" y="626" text-anchor="middle" font-size="12" >Сформировать итоговый</text>
+<text x="650" y="642" text-anchor="middle" font-size="12" >отчёт по турниру</text>
+<ellipse cx="650" cy="760" rx="125" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="650" y="756" text-anchor="middle" font-size="12" >Получить список</text>
+<text x="650" y="772" text-anchor="middle" font-size="12" >незафиксированных матчей</text>
+<ellipse cx="1060" cy="450" rx="125" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1060" y="446" text-anchor="middle" font-size="12" >Рассмотреть спор</text>
+<text x="1060" y="462" text-anchor="middle" font-size="12" >по протоколу матча</text>
+<ellipse cx="1060" cy="610" rx="125" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1060" y="606" text-anchor="middle" font-size="12" >Обновить турнирную</text>
+<text x="1060" y="622" text-anchor="middle" font-size="12" >таблицу и статистику</text>
+<ellipse cx="1440" cy="160" rx="125" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1440" y="156" text-anchor="middle" font-size="12" >Подать заявку</text>
+<text x="1440" y="172" text-anchor="middle" font-size="12" >команды на турнир</text>
+<ellipse cx="1440" cy="260" rx="125" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1440" y="256" text-anchor="middle" font-size="12" >Сформировать</text>
+<text x="1440" y="272" text-anchor="middle" font-size="12" >состав команды</text>
+<ellipse cx="1440" cy="360" rx="125" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1440" y="356" text-anchor="middle" font-size="12" >Подтвердить или</text>
+<text x="1440" y="372" text-anchor="middle" font-size="12" >оспорить протокол</text>
+<ellipse cx="1440" cy="640" rx="125" ry="32" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1440" y="636" text-anchor="middle" font-size="12" >Внести счёт</text>
+<text x="1440" y="652" text-anchor="middle" font-size="12" >и события матча</text>
+<circle cx="200" cy="400" r="13" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<line x1="200" y1="413" x2="200" y2="455" stroke="#000000" stroke-width="1.5"/>
+<line x1="176" y1="428" x2="224" y2="428" stroke="#000000" stroke-width="1.5"/>
+<line x1="200" y1="455" x2="180" y2="490" stroke="#000000" stroke-width="1.5"/>
+<line x1="200" y1="455" x2="220" y2="490" stroke="#000000" stroke-width="1.5"/>
+<text x="200" y="510" text-anchor="middle" font-size="13" font-weight="bold">Организатор</text>
+<text x="200" y="525" text-anchor="middle" font-size="13" font-weight="bold">турнира</text>
+<circle cx="1840" cy="210" r="13" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<line x1="1840" y1="223" x2="1840" y2="265" stroke="#000000" stroke-width="1.5"/>
+<line x1="1816" y1="238" x2="1864" y2="238" stroke="#000000" stroke-width="1.5"/>
+<line x1="1840" y1="265" x2="1820" y2="300" stroke="#000000" stroke-width="1.5"/>
+<line x1="1840" y1="265" x2="1860" y2="300" stroke="#000000" stroke-width="1.5"/>
+<text x="1840" y="320" text-anchor="middle" font-size="13" font-weight="bold">Капитан</text>
+<text x="1840" y="335" text-anchor="middle" font-size="13" font-weight="bold">команды</text>
+<circle cx="1840" cy="640" r="13" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<line x1="1840" y1="653" x2="1840" y2="695" stroke="#000000" stroke-width="1.5"/>
+<line x1="1816" y1="668" x2="1864" y2="668" stroke="#000000" stroke-width="1.5"/>
+<line x1="1840" y1="695" x2="1820" y2="730" stroke="#000000" stroke-width="1.5"/>
+<line x1="1840" y1="695" x2="1860" y2="730" stroke="#000000" stroke-width="1.5"/>
+<text x="1840" y="750" text-anchor="middle" font-size="13" font-weight="bold">Судья</text>
+<line x1="225" y1="428" x2="525" y2="140" stroke="#000000" stroke-width="1.5" />
+<line x1="225" y1="428" x2="525" y2="230" stroke="#000000" stroke-width="1.5" />
+<line x1="225" y1="428" x2="525" y2="320" stroke="#000000" stroke-width="1.5" />
+<line x1="225" y1="428" x2="525" y2="410" stroke="#000000" stroke-width="1.5" />
+<line x1="225" y1="428" x2="525" y2="520" stroke="#000000" stroke-width="1.5" />
+<line x1="225" y1="428" x2="525" y2="630" stroke="#000000" stroke-width="1.5" />
+<line x1="225" y1="428" x2="525" y2="760" stroke="#000000" stroke-width="1.5" />
+<line x1="1815" y1="238" x2="1565" y2="160" stroke="#000000" stroke-width="1.5" />
+<line x1="1815" y1="238" x2="1565" y2="260" stroke="#000000" stroke-width="1.5" />
+<line x1="1815" y1="238" x2="1565" y2="360" stroke="#000000" stroke-width="1.5" />
+<line x1="1815" y1="668" x2="1565" y2="640" stroke="#000000" stroke-width="1.5" />
+<line x1="1815" y1="668" x2="775" y2="760" stroke="#000000" stroke-width="1.5" />
+<line x1="935" y1="456" x2="767" y2="512" stroke="#000000" stroke-width="1.5" stroke-dasharray="8,5" marker-end="url(#open)"/>
+<text x="850" y="468" text-anchor="middle" font-size="12" font-style="italic">«extend»</text>
+<line x1="767" y1="528" x2="935" y2="604" stroke="#000000" stroke-width="1.5" stroke-dasharray="8,5" marker-end="url(#open)"/>
+<text x="860" y="592" text-anchor="middle" font-size="12" font-style="italic">«include»</text>
+</svg>

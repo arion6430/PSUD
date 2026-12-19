@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ЛигаСпорт{% endblock %} — ЛигаСпорт</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{ url_for('index') }}">Лига<span>Спорт</span></a>
+    {% if user %}
+    <nav class="main">
+      {% set ep = request.endpoint %}
+      <a href="{{ url_for('index') }}" class="{{ 'active' if ep == 'index' }}">Главная</a>
+      <a href="{{ url_for('tournaments') }}" class="{{ 'active' if ep in ('tournaments', 'tournament', 'tournament_new', 'tournament_edit', 'match_new') }}">Турниры</a>
+      {% if user.role == 'captain' %}
+      <a href="{{ url_for('applications') }}" class="{{ 'active' if ep in ('applications', 'application', 'apply') }}">Заявки команды</a>
+      {% endif %}
+      {% if user.role == 'organizer' %}
+      <a href="{{ url_for('history') }}" class="{{ 'active' if ep == 'history' }}">Журнал статусов</a>
+      {% endif %}
+    </nav>
+    <div class="who">
+      <b>{{ user.name }}</b><br>
+      {{ ROLE_TITLES[user.role] }}{% if user.team %}, «{{ user.team }}»{% endif %} · {{ user.login }} ·
+      <a href="{{ url_for('logout') }}">выйти</a>
+    </div>
+    {% endif %}
+  </div>
+</header>
+<main class="wrap">
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}
+  <div class="flash {{ cat }}">{{ msg }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

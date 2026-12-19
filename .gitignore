@@ -1,0 +1,26 @@
+# служебные файлы
+__pycache__/
+*.pyc
+~$*
+~WRL*.tmp
+.claude/
+app/settings.ini
+
+# материалы преподавателя и чужие работы
+/*пр.pdf
+/*Пр.pdf
+/Критерии_оценивания_проектных_работ_ПАС.docx
+/Материалы к лекциям.docx
+/ПР1_ШкольныйИВ.docx
+/kr/presentation_template.pptx
+/presentation_kr.pptx
+
+# сканы с подписями и собранная курсовая с ними
+/kr/scan_*.jpeg
+/report_kr*.docx
+/report_kr_preview.pdf
+
+# черновики, старые копии отчётов и промежуточные файлы
+/archive/
+/ПР[1-6]/
+/kr/pages.txt

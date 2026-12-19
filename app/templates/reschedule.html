@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Перенос матча{% endblock %}
+{% block content %}
+<h1>Перенос или отмена матча</h1>
+<p class="sub">{{ m.home }} – {{ m.away }}, {{ m.scheduled_at|dt }} · FR-11. Операция выполняется процедурой sp_reschedule_match, изменение фиксируется в журнале статусов триггером.</p>
+<div class="panel form">
+  <form method="post">
+    <div class="field">
+      <label style="color:var(--ink)"><input type="radio" name="mode" value="move" checked> Перенести на новую дату</label>
+      <label style="color:var(--ink)"><input type="radio" name="mode" value="postpone"> Отложить без новой даты</label>
+      <label style="color:var(--ink)"><input type="radio" name="mode" value="cancel"> Отменить матч</label>
+    </div>
+    <div class="field"><label for="new_time">Новая дата и время</label><input type="datetime-local" id="new_time" name="new_time"></div>
+    <div class="field"><label for="reason">Причина *</label><textarea id="reason" name="reason" rows="3"></textarea></div>
+    <button class="btn" type="submit">Применить</button>
+    <a class="btn ghost" href="{{ url_for('match', mid=m.match_id) }}">Отмена</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="panel" style="max-width: 560px; margin: 40px auto">
+  <h1>{{ title }}</h1>
+  <p>{{ text }}</p>
+  <p class="muted">Действие необратимо. Если операция нарушает правила системы, СУБД её отклонит и данные не изменятся.</p>
+  <form method="post" action="{{ action }}">
+    <button class="btn danger" type="submit">{{ button }}</button>
+    <a class="btn ghost" href="{{ cancel }}">Отмена</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="panel" style="max-width: 560px; margin: 40px auto">
+  <h1>{{ title }}</h1>
+  <p>{{ text }}</p>
+  <a class="btn ghost" href="{{ url_for('index') }}">На главную</a>
+</div>
+{% endblock %}

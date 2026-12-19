@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Журнал статусов{% endblock %}
+{% block content %}
+<h1>Журнал статусов</h1>
+<p class="sub">Записи создаются автоматически триггерами при каждом изменении статуса матча, протокола или заявки</p>
+<div class="panel">
+  <form class="toolbar" method="get">
+    <div><label for="kind">Объект</label>
+      <select id="kind" name="kind"><option value="">все</option>
+        <option value="match" {{ 'selected' if kind == 'match' }}>матчи</option>
+        <option value="protocol" {{ 'selected' if kind == 'protocol' }}>протоколы</option>
+        <option value="application" {{ 'selected' if kind == 'application' }}>заявки</option></select></div>
+    <button class="btn">Показать</button>
+  </form>
+  {% if rows is not none %}
+  <table>
+    <tr><th>Время</th><th>Объект</th><th>Было</th><th>Стало</th><th>Пользователь</th><th>Пояснение</th></tr>
+    {% for h in rows %}
+    {% set names = {'match': 'Матч', 'protocol': 'Протокол', 'application': 'Заявка'} %}
+    <tr><td>{{ h.changed_at|dt }}</td>
+      <td>{% if h.entity_type == 'match' %}<a href="{{ url_for('match', mid=h.entity_id) }}">Матч {{ h.entity_id }}</a>
+          {% elif h.entity_type == 'application' %}<a href="{{ url_for('application', aid=h.entity_id) }}">Заявка {{ h.entity_id }}</a>
+          {% else %}Протокол {{ h.entity_id }}{% endif %}</td>
+      <td>{{ STATUS[h.entity_type][h.old_status] }}</td>
+      <td><span class="badge b-{{ h.new_status }}">{{ STATUS[h.entity_type][h.new_status] }}</span></td>
+      <td class="code">{{ h.changed_by }}</td><td class="muted">{{ h.comment or '' }}</td></tr>
+    {% else %}<tr><td colspan="6" class="empty">Журнал пуст: статусы ещё не менялись</td></tr>{% endfor %}
+  </table>
+  {% endif %}
+</div>
+{% endblock %}

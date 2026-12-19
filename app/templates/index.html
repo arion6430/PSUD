@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<h1>Здравствуйте, {{ user.name.split(' ')[1] if user.name.split(' ')|length > 1 else user.name }}</h1>
+<p class="sub">{{ ROLE_TITLES[user.role] }}{% if user.team %} команды «{{ user.team }}»{% endif %}</p>
+
+{% if user.role == 'organizer' %}
+<div class="panel">
+  <div class="toolbar" style="justify-content: space-between"><h2 style="margin:0">Мои турниры</h2>
+    <a class="btn" href="{{ url_for('tournament_new') }}">Создать турнир</a></div>
+  <table>
+    <tr><th>Турнир</th><th>Сроки</th><th>Статус</th><th class="num">Заявок на рассмотрении</th></tr>
+    {% for t in tournaments %}
+    <tr><td><a href="{{ url_for('tournament', tid=t.tournament_id) }}">{{ t.name }}</a></td>
+      <td>{{ t.start_date|d }} – {{ t.end_date|d }}</td>
+      <td><span class="badge b-{{ t.status }}">{{ STATUS.tournament[t.status] }}</span></td>
+      <td class="num">{{ t.pending }}</td></tr>
+    {% else %}<tr><td colspan="4" class="empty">Турниров пока нет</td></tr>{% endfor %}
+  </table>
+</div>
+<div class="grid2">
+  <div class="panel">
+    <h2>Матчи без утверждённого протокола</h2>
+    <table>
+      <tr><th>Матч</th><th>Начало</th><th>Протокол</th></tr>
+      {% for m in open_protocols %}
+      <tr><td><a href="{{ url_for('match', mid=m.match_id) }}">{{ m.home }} – {{ m.away }}</a></td>
+        <td>{{ m.scheduled_at|dt }}</td>
+        <td>{% if m.pstatus %}<span class="badge b-{{ m.pstatus }}">{{ STATUS.protocol[m.pstatus] }}</span>{% else %}<span class="badge">не создан</span>{% endif %}</td></tr>
+      {% else %}<tr><td colspan="3" class="empty">Все сыгранные матчи утверждены</td></tr>{% endfor %}
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Нагрузка судей</h2>
+    <table>
+      <tr><th>Судья</th><th>Категория</th><th class="num">Матчей</th><th class="num">Предстоит</th></tr>
+      {% for r in referees %}
+      <tr><td>{{ r.full_name }}</td><td class="muted">{{ r.qualification }}</td>
+        <td class="num">{{ r.total }}</td><td class="num">{{ r.upcoming }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+
+{% elif user.role == 'referee' %}
+<div class="panel">
+  <div class="toolbar" style="justify-content: space-between"><h2 style="margin:0">Мои матчи</h2>
+    <div>{% if only_open %}<a class="btn ghost" href="{{ url_for('index') }}">Показать все матчи</a>
+      {% else %}<a class="btn ghost" href="{{ url_for('index', open=1) }}">Только без утверждённого протокола</a>{% endif %}</div></div>
+  {% if only_open %}<p class="muted" style="margin-top:0">FR-10: матчи, которые уже начались, но протокол которых ещё не утверждён.</p>{% endif %}
+  <table>
+    <tr><th>Начало</th><th>Матч</th><th>Турнир</th><th>Статус матча</th><th>Протокол</th></tr>
+    {% for m in matches %}
+    <tr><td>{{ m.scheduled_at|dt }}</td>
+      <td><a href="{{ url_for('match', mid=m.match_id) }}">{{ m.home }} – {{ m.away }}</a></td>
+      <td>{{ m.tournament }}</td>
+      <td><span class="badge b-{{ m.status }}">{{ STATUS.match[m.status] }}</span></td>
+      <td>{% if m.pstatus %}<span class="badge b-{{ m.pstatus }}">{{ STATUS.protocol[m.pstatus] }}</span>{% else %}<span class="muted">нет</span>{% endif %}</td></tr>
+    {% else %}<tr><td colspan="5" class="empty">{{ 'Все ваши сыгранные матчи утверждены' if only_open else 'Вы не назначены ни на один матч' }}</td></tr>{% endfor %}
+  </table>
+</div>
+
+{% else %}
+<div class="panel">
+  <h2>Протоколы, ожидающие решения команды</h2>
+  <table>
+    <tr><th>Дата</th><th>Матч</th><th>Счёт</th><th></th></tr>
+    {% for p in awaiting %}
+    <tr><td>{{ p.scheduled_at|dt }}</td><td>{{ p.home }} – {{ p.away }}</td>
+      <td><b>{{ p.home_score }}:{{ p.away_score }}</b></td>
+      <td><a class="btn small" href="{{ url_for('match', mid=p.match_id) }}">Рассмотреть</a></td></tr>
+    {% else %}<tr><td colspan="4" class="empty">Нет протоколов, ожидающих решения</td></tr>{% endfor %}
+  </table>
+</div>
+<div class="grid2">
+  <div class="panel">
+    <h2>Заявки команды</h2>
+    <table>
+      <tr><th>Турнир</th><th>Статус</th><th class="num">Игроков</th></tr>
+      {% for a in applications %}
+      <tr><td><a href="{{ url_for('application', aid=a.application_id) }}">{{ a.tournament }}</a></td>
+        <td><span class="badge b-{{ a.status }}">{{ STATUS.application[a.status] }}</span></td>
+        <td class="num">{{ a.players }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Открыт приём заявок</h2>
+    <table>
+      {% for t in open %}
+      <tr><td><a href="{{ url_for('tournament', tid=t.tournament_id) }}">{{ t.name }}</a><br>
+        <span class="muted">{{ t.sport }}, с {{ t.start_date|d }}</span></td></tr>
+      {% else %}<tr><td class="empty">Сейчас нет турниров с открытым приёмом</td></tr>{% endfor %}
+    </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

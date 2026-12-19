@@ -1,0 +1,88 @@
+organizers|organizer_id|INTEGER IDENTITY|нет|PK
+organizers|full_name|VARCHAR(150)|нет|
+organizers|phone|VARCHAR(20)|нет|
+organizers|email|VARCHAR(254)|нет|UQ
+organizers|organization|VARCHAR(200)|да|
+organizers|db_login|VARCHAR(63)|да|UQ
+referees|referee_id|INTEGER IDENTITY|нет|PK
+referees|full_name|VARCHAR(150)|нет|
+referees|phone|VARCHAR(20)|да|
+referees|email|VARCHAR(254)|да|UQ
+referees|qualification|VARCHAR(50)|нет|
+referees|db_login|VARCHAR(63)|да|UQ
+tournaments|tournament_id|INTEGER IDENTITY|нет|PK
+tournaments|organizer_id|INTEGER|нет|FK
+tournaments|name|VARCHAR(150)|нет|UQ
+tournaments|sport|VARCHAR(50)|нет|
+tournaments|format|VARCHAR(20)|нет|
+tournaments|start_date|DATE|нет|UQ
+tournaments|end_date|DATE|нет|
+tournaments|registration_open|BOOLEAN|нет|
+tournaments|status|VARCHAR(20)|нет|
+players|player_id|INTEGER IDENTITY|нет|PK
+players|full_name|VARCHAR(150)|нет|
+players|birth_date|DATE|да|
+players|position|VARCHAR(30)|да|
+players|db_login|VARCHAR(63)|да|UQ
+teams|team_id|INTEGER IDENTITY|нет|PK
+teams|captain_player_id|INTEGER|нет|FK, UQ
+teams|name|VARCHAR(100)|нет|UQ
+teams|city|VARCHAR(100)|да|
+teams|created_date|DATE|нет|
+applications|application_id|INTEGER IDENTITY|нет|PK
+applications|tournament_id|INTEGER|нет|FK, UQ
+applications|team_id|INTEGER|нет|FK, UQ
+applications|submitted_at|TIMESTAMPTZ|нет|
+applications|status|VARCHAR(20)|нет|
+roster_entries|application_id|INTEGER|нет|FK, PK, UQ
+roster_entries|player_id|INTEGER|нет|FK, PK
+roster_entries|shirt_number|SMALLINT|нет|UQ
+matches|match_id|INTEGER IDENTITY|нет|PK
+matches|tournament_id|INTEGER|нет|FK
+matches|referee_id|INTEGER|нет|FK
+matches|home_team_id|INTEGER|нет|FK, UQ
+matches|away_team_id|INTEGER|нет|FK, UQ
+matches|scheduled_at|TIMESTAMPTZ|нет|UQ
+matches|venue|VARCHAR(150)|нет|
+matches|round_no|SMALLINT|нет|
+matches|status|VARCHAR(20)|нет|
+matches|postpone_reason|TEXT|да|
+protocols|protocol_id|INTEGER IDENTITY|нет|PK
+protocols|match_id|INTEGER|нет|FK, UQ
+protocols|home_score|SMALLINT|нет|
+protocols|away_score|SMALLINT|нет|
+protocols|status|VARCHAR(20)|нет|
+protocols|filled_at|TIMESTAMPTZ|нет|
+match_events|event_id|INTEGER IDENTITY|нет|PK
+match_events|protocol_id|INTEGER|нет|FK
+match_events|player_id|INTEGER|нет|FK
+match_events|event_type|VARCHAR(20)|нет|
+match_events|minute|SMALLINT|нет|
+match_events|comment|VARCHAR(500)|да|
+protocol_confirmations|confirmation_id|INTEGER IDENTITY|нет|PK
+protocol_confirmations|protocol_id|INTEGER|нет|FK, UQ
+protocol_confirmations|team_id|INTEGER|нет|FK, UQ
+protocol_confirmations|decision|VARCHAR(10)|нет|
+protocol_confirmations|comment|VARCHAR(500)|да|
+protocol_confirmations|decided_at|TIMESTAMPTZ|нет|
+standings|application_id|INTEGER|нет|FK, PK
+standings|won|SMALLINT|нет|
+standings|drawn|SMALLINT|нет|
+standings|lost|SMALLINT|нет|
+standings|goals_for|SMALLINT|нет|
+standings|goals_against|SMALLINT|нет|
+player_stats|application_id|INTEGER|нет|FK, PK
+player_stats|player_id|INTEGER|нет|FK, PK
+player_stats|matches_played|SMALLINT|нет|
+player_stats|goals|SMALLINT|нет|
+player_stats|assists|SMALLINT|нет|
+player_stats|yellow_cards|SMALLINT|нет|
+player_stats|red_cards|SMALLINT|нет|
+status_history|history_id|INTEGER IDENTITY|нет|PK
+status_history|entity_type|VARCHAR(20)|нет|
+status_history|entity_id|INTEGER|нет|
+status_history|old_status|VARCHAR(20)|да|
+status_history|new_status|VARCHAR(20)|нет|
+status_history|changed_by|VARCHAR(63)|нет|
+status_history|changed_at|TIMESTAMPTZ|нет|
+status_history|comment|TEXT|да|

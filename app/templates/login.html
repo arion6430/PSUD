@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<div class="login-box panel">
+  <h1>Вход в систему</h1>
+  <p class="sub">Учётная запись СУБД организатора, судьи или капитана команды</p>
+  <form method="post">
+    <div class="field"><label for="login">Логин</label>
+      <input type="text" id="login" name="login" value="{{ login or '' }}" autofocus></div>
+    <div class="field"><label for="password">Пароль</label>
+      <input type="password" id="password" name="password"></div>
+    <button class="btn" type="submit">Войти</button>
+  </form>
+  <p class="hint">Приложение подключается к базе данных от имени введённой учётной записи,
+    поэтому права роли проверяет сама СУБД.</p>
+</div>
+{% endblock %}

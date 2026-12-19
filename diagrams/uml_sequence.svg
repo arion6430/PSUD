@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1060" font-family="Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#000" stroke-width="1.3"/></marker></defs>
+<rect x="0" y="0" width="1560" height="1060" fill="#ffffff"/>
+<circle cx="110" cy="54" r="13" fill="#fff" stroke="#000000" stroke-width="1.5"/>
+<line x1="110" y1="67" x2="110" y2="98" stroke="#000" stroke-width="1.5"/>
+<line x1="92" y1="80" x2="128" y2="80" stroke="#000" stroke-width="1.5"/>
+<line x1="110" y1="98" x2="96" y2="120" stroke="#000" stroke-width="1.5"/>
+<line x1="110" y1="98" x2="124" y2="120" stroke="#000" stroke-width="1.5"/>
+<text x="110" y="140" text-anchor="middle" font-size="14" font-weight="bold">Капитан</text>
+<line x1="110" y1="150" x2="110" y2="1010" stroke="#000" stroke-width="1" stroke-dasharray="7,5"/>
+<rect x="230" y="40" width="200" height="70" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="330" y="70" text-anchor="middle" font-size="14" font-weight="bold">Веб-интерфейс</text>
+<text x="330" y="88" text-anchor="middle" font-size="14" font-weight="bold">(браузер)</text>
+<line x1="330" y1="110" x2="330" y2="1010" stroke="#000" stroke-width="1" stroke-dasharray="7,5"/>
+<rect x="470" y="40" width="200" height="70" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="570" y="70" text-anchor="middle" font-size="14" font-weight="bold">Приложение Flask</text>
+<text x="570" y="88" text-anchor="middle" font-size="14" font-weight="bold">(app.py, db.py)</text>
+<line x1="570" y1="110" x2="570" y2="1010" stroke="#000" stroke-width="1" stroke-dasharray="7,5"/>
+<rect x="730" y="40" width="200" height="70" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="830" y="70" text-anchor="middle" font-size="14" font-weight="bold">sp_confirm_protocol</text>
+<text x="830" y="88" text-anchor="middle" font-size="14" font-weight="bold">(PostgreSQL)</text>
+<line x1="830" y1="110" x2="830" y2="1010" stroke="#000" stroke-width="1" stroke-dasharray="7,5"/>
+<rect x="1010" y="40" width="200" height="70" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1110" y="70" text-anchor="middle" font-size="14" font-weight="bold">Триггеры статусов</text>
+<line x1="1110" y1="110" x2="1110" y2="1010" stroke="#000" stroke-width="1" stroke-dasharray="7,5"/>
+<rect x="1280" y="40" width="200" height="70" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1380" y="70" text-anchor="middle" font-size="14" font-weight="bold">Таблицы БД</text>
+<line x1="1380" y1="110" x2="1380" y2="1010" stroke="#000" stroke-width="1" stroke-dasharray="7,5"/>
+<rect x="323" y="175" width="14" height="770" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<rect x="563" y="215" width="14" height="690" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<rect x="823" y="265" width="14" height="535" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<rect x="1103" y="525" width="14" height="115" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<line x1="117" y1="180" x2="323" y2="180" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="106.6" y="159" width="226.8" height="18" fill="#ffffff"/>
+<text x="220.0" y="173" text-anchor="middle" font-size="13" >1: нажать «Подтвердить протокол»</text>
+<line x1="337" y1="220" x2="563" y2="220" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="343.5" y="199" width="213.0" height="18" fill="#ffffff"/>
+<text x="450.0" y="213" text-anchor="middle" font-size="13" >2: POST /protocols/13/decision</text>
+<line x1="577" y1="270" x2="823" y2="270" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="545.2" y="249" width="309.6" height="18" fill="#ffffff"/>
+<text x="700.0" y="263" text-anchor="middle" font-size="13" >3: CALL sp_confirm_protocol(13, 'confirmed')</text>
+<polyline points="837,312 882,312 882,332 839,332" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="889" y="312" width="302.7" height="18" fill="#ffffff"/>
+<text x="892" y="326" text-anchor="start" font-size="13" >4: fn_my_team_id(): команда по session_user</text>
+<polyline points="837,362 882,362 882,382 839,382" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="889" y="362" width="371.70000000000005" height="18" fill="#ffffff"/>
+<text x="892" y="376" text-anchor="start" font-size="13" >5: проверки: участник матча, статус sent, нет решения</text>
+<line x1="837" y1="420" x2="1373" y2="420" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="974.35" y="399" width="261.3" height="18" fill="#ffffff"/>
+<text x="1105.0" y="413" text-anchor="middle" font-size="13" >6: INSERT INTO protocol_confirmations</text>
+<line x1="837" y1="470" x2="1373" y2="470" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="970.9" y="449" width="268.2" height="18" fill="#ffffff"/>
+<text x="1105.0" y="463" text-anchor="middle" font-size="13" >7: UPDATE protocols, matches (статусы)</text>
+<line x1="1373" y1="530" x2="1117" y2="530" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="1114.35" y="509" width="261.3" height="18" fill="#ffffff"/>
+<text x="1245.0" y="523" text-anchor="middle" font-size="13" >8: BEFORE UPDATE: допустимый переход?</text>
+<line x1="1117" y1="590" x2="1373" y2="590" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="1093.65" y="569" width="302.7" height="18" fill="#ffffff"/>
+<text x="1245.0" y="583" text-anchor="middle" font-size="13" >9: AFTER UPDATE: INSERT INTO status_history</text>
+<line x1="837" y1="680" x2="1373" y2="680" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="895.0" y="659" width="420.0" height="18" fill="#ffffff"/>
+<text x="1105.0" y="673" text-anchor="middle" font-size="13" >10: CALL sp_recalc_tournament_stats: standings, player_stats</text>
+<line x1="823" y1="760" x2="577" y2="760" stroke="#000" stroke-width="1.5" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="638.35" y="739" width="123.30000000000001" height="18" fill="#ffffff"/>
+<text x="700.0" y="753" text-anchor="middle" font-size="13" >11: CALL завершён</text>
+<polyline points="577,807 622,807 622,827 579,827" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="629" y="807" width="219.9" height="18" fill="#ffffff"/>
+<text x="632" y="821" text-anchor="start" font-size="13" >12: COMMIT, сообщение об успехе</text>
+<line x1="563" y1="865" x2="337" y2="865" stroke="#000" stroke-width="1.5" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="319.35" y="844" width="261.3" height="18" fill="#ffffff"/>
+<text x="450.0" y="858" text-anchor="middle" font-size="13" >13: перенаправление на страницу матча</text>
+<line x1="323" y1="925" x2="117" y2="925" stroke="#000" stroke-width="1.5" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<rect x="54.849999999999994" y="904" width="330.3" height="18" fill="#ffffff"/>
+<text x="220.0" y="918" text-anchor="middle" font-size="13" >14: «Протокол подтверждён», обновлённые статусы</text>
+<rect x="760" y="292" width="785" height="505" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="4,3"/>
+<path d="M1545,292 h-300 v24 h290 l10,-10 z" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="1252" y="309" text-anchor="start" font-size="12" font-weight="bold">транзакция CALL: при ошибке откат 6–10</text>
+</svg>

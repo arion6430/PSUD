@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Редактирование турнира' if tid else 'Новый турнир' }}{% endblock %}
+{% block content %}
+<h1>{{ 'Редактирование турнира' if tid else 'Новый турнир' }}</h1>
+<p class="sub">FR-01: регистрация турнира с видом спорта, форматом и сроками</p>
+<div class="panel form">
+  <form method="post">
+    <div class="field"><label for="name">Название *</label>
+      <input type="text" id="name" name="name" value="{{ v.name }}" maxlength="150"></div>
+    <div class="row">
+      <div class="field"><label for="sport">Вид спорта *</label>
+        <input type="text" id="sport" name="sport" value="{{ v.sport }}" maxlength="50"></div>
+      <div class="field"><label for="format">Формат</label>
+        <select id="format" name="format">{% for k, n in FORMATS.items() %}<option value="{{ k }}" {{ 'selected' if k == v.format }}>{{ n }}</option>{% endfor %}</select></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="start_date">Дата начала *</label>
+        <input type="date" id="start_date" name="start_date" value="{{ v.start_date or '' }}"></div>
+      <div class="field"><label for="end_date">Дата окончания *</label>
+        <input type="date" id="end_date" name="end_date" value="{{ v.end_date or '' }}"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="status">Статус</label>
+        <select id="status" name="status">{% for k, n in STATUS.tournament.items() %}<option value="{{ k }}" {{ 'selected' if k == v.status }}>{{ n }}</option>{% endfor %}</select></div>
+      <div class="field"><label>&nbsp;</label>
+        <label style="color:var(--ink)"><input type="checkbox" name="registration_open" {{ 'checked' if v.registration_open }}> Приём заявок открыт</label></div>
+    </div>
+    <button class="btn" type="submit">Сохранить</button>
+    <a class="btn ghost" href="{{ url_for('tournament', tid=tid) if tid else url_for('tournaments') }}">Отмена</a>
+  </form>
+</div>
+{% endblock %}

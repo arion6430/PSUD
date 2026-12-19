@@ -1,0 +1,219 @@
+BEGIN
+================ Капитан команды «Атлант» (cap_gusev)
+SET
+[OK] D01 чтение турнирной таблицы и календаря
+ place |       team       | points 
+-------+------------------+--------
+     1 | Северный ветер   |      4
+     2 | Торпедо-Любитель |      4
+     3 | Звезда           |      3
+(3 rows)
+
+ visible_matches 
+-----------------
+              40
+(1 row)
+
+[ERR] D02 чтение логинов и контактов участников
+psql:pr9_tests.sql:20: ERROR:  permission denied for table players
+psql:pr9_tests.sql:21: ERROR:  permission denied for table organizers
+[OK] D03 подтверждение протокола своего матча через процедуру
+CALL
+[ERR] D04 прямая запись подтверждения в обход процедуры
+psql:pr9_tests.sql:25: ERROR:  permission denied for table protocol_confirmations
+[ERR] D05 прямое изменение турнирной таблицы
+psql:pr9_tests.sql:27: ERROR:  permission denied for table standings
+[ERR] D06 вызов процедуры организатора (перенос матча)
+psql:pr9_tests.sql:29: ERROR:  permission denied for procedure sp_reschedule_match
+RESET
+================ Капитан команды «Метеор» (cap_medvedev)
+SET
+[OK] D07 добавление игрока в черновик заявки своей команды (заявка 13)
+INSERT 0 1
+[ERR] D08 добавление игрока в заявку чужой команды «Атлант» (заявка 12)
+psql:pr9_tests.sql:37: ERROR:  new row violates row-level security policy for table "roster_entries"
+[0] D09 удаление состава чужой заявки 12
+DELETE 0
+RESET
+ roster_12_rows 
+----------------
+              7
+(1 row)
+
+================ Судья Сидоров (ref_sidorov), протокол 14 принадлежит матчу судьи Орлова
+SET
+[0] D10 изменение счёта в протоколе чужого матча
+UPDATE 0
+[ERR] D11 добавление события в протокол чужого матча
+psql:pr9_tests.sql:48: ERROR:  new row violates row-level security policy for table "match_events"
+RESET
+ protocol_id | home_score | away_score 
+-------------+------------+------------
+          14 |          1 |          0
+(1 row)
+
+================ Судья Орлов (ref_orlov)
+SET
+[OK] D12 добавление события в протокол своего матча
+INSERT 0 1
+[ERR] D13 прямое утверждение собственного протокола
+psql:pr9_tests.sql:57: ERROR:  permission denied for table protocols
+[OK] D14 отправка протокола процедурой
+CALL
+[ERR] D15 прямое изменение статуса матча
+psql:pr9_tests.sql:61: ERROR:  permission denied for table matches
+[ERR] D16 чтение журнала статусов
+psql:pr9_tests.sql:63: ERROR:  permission denied for table status_history
+[ERR] D17 вызов процедуры капитана
+psql:pr9_tests.sql:65: ERROR:  permission denied for procedure sp_confirm_protocol
+RESET
+================ Организатор Белова (org_belova), владелец зимнего кубка
+SET
+[OK] D18 одобрение заявки «Атланта» на свой турнир
+UPDATE 1
+[ERR] D19 изменение команды в заявке (право есть только на столбец status)
+psql:pr9_tests.sql:73: ERROR:  permission denied for table applications
+[ERR] D20 удаление матча
+psql:pr9_tests.sql:75: ERROR:  permission denied for table matches
+[ERR] D21 создание турнира от имени другого организатора
+psql:pr9_tests.sql:78: ERROR:  new row violates row-level security policy for table "tournaments"
+[OK] D22 создание собственного турнира
+INSERT 0 1
+RESET
+================ Организатор Иванов (org_ivanov)
+SET
+[0] D23 одобрение заявки на чужой турнир (заявка 13 зимнего кубка)
+UPDATE 0
+[OK] D24 перенос матча своего турнира процедурой
+CALL
+[OK] D25 назначение другого судьи на матч своего турнира (FR-05)
+UPDATE 1
+[ERR] D26 вызов процедуры капитана
+psql:pr9_tests.sql:93: ERROR:  permission denied for procedure sp_confirm_protocol
+[OK] D27 просмотр журнала статусов, сформированного действиями других ролей
+ entity_type | entity_id | old_status | new_status | changed_by 
+-------------+-----------+------------+------------+------------
+ protocol    |        13 | sent       | approved   | cap_gusev
+ match       |        13 | played     | confirmed  | cap_gusev
+ protocol    |        14 | draft      | sent       | ref_orlov
+ match       |        14 | scheduled  | played     | ref_orlov
+ application |        12 | submitted  | approved   | org_belova
+ match       |        16 | postponed  | scheduled  | org_ivanov
+(6 rows)
+
+RESET
+ application_id |  status  
+----------------+----------
+             12 | approved
+             13 | draft
+(2 rows)
+
+================ GRANT и REVOKE
+[OK] G1 временная выдача судьям права чтения журнала
+GRANT
+SET
+ history_rows 
+--------------
+            6
+(1 row)
+
+RESET
+[ERR] G2 после REVOKE чтение журнала снова запрещено
+REVOKE
+SET
+psql:pr9_tests.sql:108: ERROR:  permission denied for table status_history
+RESET
+================ Проверка отсутствия избыточных прав
+X1 атрибуты ролей: ни одна прикладная роль не является суперпользователем и не обходит RLS
+     rolname      | login | super | createrole | createdb | bypassrls 
+------------------+-------+-------+------------+----------+-----------
+ cap_gusev        | t     | f     | f          | f        | f
+ cap_kozlov       | t     | f     | f          | f        | f
+ cap_medvedev     | t     | f     | f          | f        | f
+ cap_novikov      | t     | f     | f          | f        | f
+ cap_romanov      | t     | f     | f          | f        | f
+ cap_sorokin      | t     | f     | f          | f        | f
+ league_captain   | f     | f     | f          | f        | f
+ league_organizer | f     | f     | f          | f        | f
+ league_referee   | f     | f     | f          | f        | f
+ org_belova       | t     | f     | f          | f        | f
+ org_ivanov       | t     | f     | f          | f        | f
+ ref_kuznetsova   | t     | f     | f          | f        | f
+ ref_lebedev      | t     | f     | f          | f        | f
+ ref_orlov        | t     | f     | f          | f        | f
+ ref_semenova     | t     | f     | f          | f        | f
+ ref_sidorov      | t     | f     | f          | f        | f
+(16 rows)
+
+X2 членство: каждая учётная запись входит ровно в одну групповую роль
+     login      |    member_of     | groups 
+----------------+------------------+--------
+ cap_gusev      | league_captain   |      1
+ cap_kozlov     | league_captain   |      1
+ cap_medvedev   | league_captain   |      1
+ cap_novikov    | league_captain   |      1
+ cap_romanov    | league_captain   |      1
+ cap_sorokin    | league_captain   |      1
+ org_belova     | league_organizer |      1
+ org_ivanov     | league_organizer |      1
+ ref_kuznetsova | league_referee   |      1
+ ref_lebedev    | league_referee   |      1
+ ref_orlov      | league_referee   |      1
+ ref_semenova   | league_referee   |      1
+ ref_sidorov    | league_referee   |      1
+(13 rows)
+
+X3 права PUBLIC на объекты схемы public, ожидается 0
+ public_table_grants | public_routines 
+---------------------+-----------------
+                   0 |               0
+(1 row)
+
+X4 фактическая матрица прав на таблицы (S чтение, I вставка, U изменение, D удаление; * только часть столбцов)
+          tbl           | organizer | referee | captain 
+------------------------+-----------+---------+---------
+ applications           | SU*       | S       | S
+ match_events           | S         | SIUD    | S
+ matches                | SIU*      | S       | S
+ organizers             | S         | S*      | S*
+ player_stats           | S         | S       | S
+ players                | S         | S*      | S*
+ protocol_confirmations | S         | S       | S
+ protocols              | S         | SI*U*   | S
+ referees               | S         | S*      | S*
+ roster_entries         | S         | S       | SIU*D
+ standings              | S         | S       | S
+ status_history         | S         |         | 
+ teams                  | S         | S       | S
+ tournaments            | SIU       | S       | S
+(14 rows)
+
+X5 фактические права на выполнение функций и процедур
+          routine           |   kind    | organizer | referee | captain 
+----------------------------+-----------+-----------+---------+---------
+ fn_my_organizer_id         | функция   | +         | +       | +
+ fn_my_referee_id           | функция   | +         | +       | +
+ fn_my_team_id              | функция   | +         | +       | +
+ fn_team_points             | функция   | +         | +       | +
+ fn_tournament_table        | функция   | +         | +       | +
+ sp_confirm_protocol        | процедура |           |         | +
+ sp_recalc_tournament_stats | процедура | +         |         | 
+ sp_reschedule_match        | процедура | +         |         | 
+ sp_resolve_dispute         | процедура | +         |         | 
+ sp_send_protocol           | процедура |           | +       | 
+ sp_submit_application      | процедура |           |         | +
+(11 rows)
+
+X6 таблицы с включённым построчным доступом и число политик
+      tbl       | rls | policies 
+----------------+-----+----------
+ applications   | t   |        2
+ match_events   | t   |        2
+ matches        | t   |        3
+ protocols      | t   |        3
+ roster_entries | t   |        4
+ tournaments    | t   |        3
+(6 rows)
+
+ROLLBACK
+Транзакция откачена

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2180 1050" font-family="Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000000"/></marker></defs>
+<rect x="0" y="0" width="2180" height="1050" fill="#ffffff"/>
+<rect x="0" y="0" width="2180" height="34" fill="#ffffff" stroke="#000000"/>
+<text x="1090.0" y="23" text-anchor="middle" font-size="17" font-weight="bold">Процесс «Фиксация и подтверждение результата матча»</text>
+<rect x="0" y="34" width="140" height="180" fill="#ffffff" stroke="#000000"/>
+<rect x="140" y="34" width="2040" height="180" fill="#ffffff" stroke="#000000"/>
+<text x="75" y="124.0" text-anchor="middle" font-size="14" font-weight="bold" transform="rotate(-90 75 124.0)">Судья</text>
+<rect x="0" y="214" width="140" height="160" fill="#ffffff" stroke="#000000"/>
+<rect x="140" y="214" width="2040" height="160" fill="#ffffff" stroke="#000000"/>
+<text x="75" y="294.0" text-anchor="middle" font-size="14" font-weight="bold" transform="rotate(-90 75 294.0)">Капитан команды А</text>
+<rect x="0" y="374" width="140" height="160" fill="#ffffff" stroke="#000000"/>
+<rect x="140" y="374" width="2040" height="160" fill="#ffffff" stroke="#000000"/>
+<text x="75" y="454.0" text-anchor="middle" font-size="14" font-weight="bold" transform="rotate(-90 75 454.0)">Капитан команды Б</text>
+<rect x="0" y="534" width="140" height="336" fill="#ffffff" stroke="#000000"/>
+<rect x="140" y="534" width="2040" height="336" fill="#ffffff" stroke="#000000"/>
+<text x="75" y="702.0" text-anchor="middle" font-size="14" font-weight="bold" transform="rotate(-90 75 702.0)">Организатор турнира</text>
+<rect x="0" y="870" width="140" height="170" fill="#ffffff" stroke="#000000"/>
+<rect x="140" y="870" width="2040" height="170" fill="#ffffff" stroke="#000000"/>
+<text x="75" y="955.0" text-anchor="middle" font-size="14" font-weight="bold" transform="rotate(-90 75 955.0)">Система «ЛигаСпорт»</text>
+<circle cx="220" cy="124" r="20" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="220" y="169" text-anchor="middle" font-size="12">Матч наступил</text>
+<text x="220" y="183" text-anchor="middle" font-size="12">по расписанию</text>
+<rect x="290.0" y="89" width="160" height="70" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<circle cx="306.0" cy="100" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<path d="M298.0,113 q0,-8 8,-8 q8,0 8,8 z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="370" y="124" text-anchor="middle" font-size="12">Открыть протокол</text>
+<text x="370" y="140" text-anchor="middle" font-size="12">назначенного матча</text>
+<rect x="490.0" y="89" width="170" height="70" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<circle cx="506.0" cy="100" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<path d="M498.0,113 q0,-8 8,-8 q8,0 8,8 z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="575" y="124" text-anchor="middle" font-size="12">Зафиксировать счёт</text>
+<text x="575" y="140" text-anchor="middle" font-size="12">и события матча</text>
+<rect x="700.0" y="89" width="170" height="70" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<circle cx="716.0" cy="100" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<path d="M708.0,113 q0,-8 8,-8 q8,0 8,8 z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="785" y="124" text-anchor="middle" font-size="12">Отправить протокол</text>
+<text x="785" y="140" text-anchor="middle" font-size="12">на подтверждение</text>
+<polygon points="940,102 962,124 940,146 918,124" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="940" y="130" text-anchor="middle" font-size="18" font-weight="bold">+</text>
+<polyline points="240,124 290,124" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="450,124 490,124" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="660,124 700,124" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="870,124 918,124" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="1000.0" y="259" width="200" height="70" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<circle cx="1016.0" cy="270" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<path d="M1008.0,283 q0,-8 8,-8 q8,0 8,8 z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="1100" y="287" text-anchor="middle" font-size="12">Подтвердить или</text>
+<text x="1100" y="303" text-anchor="middle" font-size="12">оспорить протокол</text>
+<text x="1100" y="319" text-anchor="middle" font-size="12">от команды А</text>
+<rect x="1000.0" y="419" width="200" height="70" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<circle cx="1016.0" cy="430" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<path d="M1008.0,443 q0,-8 8,-8 q8,0 8,8 z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="1100" y="447" text-anchor="middle" font-size="12">Подтвердить или</text>
+<text x="1100" y="463" text-anchor="middle" font-size="12">оспорить протокол</text>
+<text x="1100" y="479" text-anchor="middle" font-size="12">от команды Б</text>
+<polyline points="962,124 980,124 980,294 1000,294" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="940,146 940,454 1000,454" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polygon points="1300,578 1322,600 1300,622 1278,600" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1300" y="606" text-anchor="middle" font-size="18" font-weight="bold">+</text>
+<polyline points="1200,294 1300,294 1300,578" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="1200,454 1240,454 1240,600 1278,600" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polygon points="1420,578 1442,600 1420,622 1398,600" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1420" y="606" text-anchor="middle" font-size="16" font-weight="bold">X</text>
+<polyline points="1322,600 1398,600" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1420" y="553" text-anchor="middle" font-size="11" font-style="italic">Обе стороны</text>
+<text x="1420" y="566" text-anchor="middle" font-size="11" font-style="italic">подтвердили протокол?</text>
+<rect x="1540.0" y="565" width="190" height="70" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<circle cx="1556.0" cy="576" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<path d="M1548.0,589 q0,-8 8,-8 q8,0 8,8 z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="1635" y="600" text-anchor="middle" font-size="12">Рассмотреть спор</text>
+<text x="1635" y="616" text-anchor="middle" font-size="12">по протоколу матча</text>
+<polyline points="1442,600 1540,600" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1490" y="592" text-anchor="middle" font-size="11" font-style="italic">Нет</text>
+<polygon points="1800,578 1822,600 1800,622 1778,600" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1800" y="606" text-anchor="middle" font-size="16" font-weight="bold">X</text>
+<polyline points="1730,600 1778,600" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1800" y="553" text-anchor="middle" font-size="11" font-style="italic">Спор решён в пользу</text>
+<text x="1800" y="566" text-anchor="middle" font-size="11" font-style="italic">результата?</text>
+<rect x="1870.0" y="565" width="200" height="70" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<circle cx="1886.0" cy="576" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<path d="M1878.0,589 q0,-8 8,-8 q8,0 8,8 z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="1970" y="593" text-anchor="middle" font-size="12">Аннулировать результат,</text>
+<text x="1970" y="609" text-anchor="middle" font-size="12">вернуть матч в статус</text>
+<text x="1970" y="625" text-anchor="middle" font-size="12">«на пересмотре»</text>
+<polyline points="1822,600 1870,600" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1846" y="592" text-anchor="middle" font-size="11" font-style="italic">Нет</text>
+<circle cx="2120" cy="600" r="20" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<text x="2120" y="645" text-anchor="middle" font-size="12">Матч отправлен</text>
+<text x="2120" y="659" text-anchor="middle" font-size="12">на пересмотр</text>
+<polyline points="2070,600 2100,600" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polygon points="1420,683 1442,705 1420,727 1398,705" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1420" y="711" text-anchor="middle" font-size="16" font-weight="bold">X</text>
+<polyline points="1420,622 1420,683" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1428" y="657" text-anchor="start" font-size="11" font-style="italic">Да</text>
+<polyline points="1800,622 1800,705 1442,705" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1808" y="657" text-anchor="start" font-size="11" font-style="italic">Да</text>
+<rect x="1325.0" y="775" width="190" height="70" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<circle cx="1341.0" cy="786" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<path d="M1333.0,799 q0,-8 8,-8 q8,0 8,8 z" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="1420" y="810" text-anchor="middle" font-size="12">Утвердить итоговый</text>
+<text x="1420" y="826" text-anchor="middle" font-size="12">протокол матча</text>
+<polyline points="1420,727 1420,775" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="1325.0" y="920" width="190" height="70" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<line x1="1346.0" y1="935.0" x2="1349.5" y2="935.0" stroke="#000000" stroke-width="3"/>
+<line x1="1344.5" y1="938.5" x2="1347.0" y2="941.0" stroke="#000000" stroke-width="3"/>
+<line x1="1341.0" y1="940.0" x2="1341.0" y2="943.5" stroke="#000000" stroke-width="3"/>
+<line x1="1337.5" y1="938.5" x2="1335.0" y2="941.0" stroke="#000000" stroke-width="3"/>
+<line x1="1336.0" y1="935.0" x2="1332.5" y2="935.0" stroke="#000000" stroke-width="3"/>
+<line x1="1337.5" y1="931.5" x2="1335.0" y2="929.0" stroke="#000000" stroke-width="3"/>
+<line x1="1341.0" y1="930.0" x2="1341.0" y2="926.5" stroke="#000000" stroke-width="3"/>
+<line x1="1344.5" y1="931.5" x2="1347.0" y2="929.0" stroke="#000000" stroke-width="3"/>
+<circle cx="1341.0" cy="935" r="5.5" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<circle cx="1341.0" cy="935" r="2" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="1420" y="955" text-anchor="middle" font-size="12">Обновить турнирную</text>
+<text x="1420" y="971" text-anchor="middle" font-size="12">таблицу и статистику</text>
+<polyline points="1420,845 1420,920" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+<circle cx="1630" cy="955" r="20" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<text x="1630" y="1000" text-anchor="middle" font-size="12">Результат зафиксирован</text>
+<text x="1630" y="1014" text-anchor="middle" font-size="12">в турнирной таблице</text>
+<polyline points="1515,955 1610,955" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>

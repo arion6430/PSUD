@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Заявки команды{% endblock %}
+{% block content %}
+<h1>Заявки команды «{{ user.team }}»</h1>
+<p class="sub">FR-02, FR-03: подача заявок на турниры и формирование состава</p>
+<div class="panel">
+  <table>
+    <tr><th>Турнир</th><th>Подана</th><th class="num">Игроков</th><th>Статус</th></tr>
+    {% for a in rows %}
+    <tr><td><a href="{{ url_for('application', aid=a.application_id) }}">{{ a.tournament }}</a></td>
+      <td>{{ a.submitted_at|dt }}</td><td class="num">{{ a.players }}</td>
+      <td><span class="badge b-{{ a.status }}">{{ STATUS.application[a.status] }}</span></td></tr>
+    {% else %}<tr><td colspan="4" class="empty">Команда ещё не подавала заявок</td></tr>{% endfor %}
+  </table>
+  <p class="hint">Подать новую заявку можно на странице турнира с открытым приёмом заявок.</p>
+</div>
+{% endblock %}

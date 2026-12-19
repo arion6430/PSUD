@@ -1,0 +1,83 @@
+== Объём данных по таблицам
+       table_name       | rows 
+------------------------+------
+ organizers             |    3
+ referees               |   23
+ tournaments            |    9
+ players                |  456
+ teams                  |   22
+ applications           |   29
+ roster_entries         |  499
+ matches                |   40
+ protocols              |   38
+ match_events           |  509
+ protocol_confirmations |   73
+ standings              |   25
+ player_stats           |  474
+(13 rows)
+
+== Распределение состояний
+    entity    |    status    | count 
+--------------+--------------+-------
+ applications | approved     |    25
+ applications | draft        |     1
+ applications | rejected     |     1
+ applications | submitted    |     2
+ matches      | confirmed    |    35
+ matches      | played       |     1
+ matches      | postponed    |     1
+ matches      | scheduled    |     2
+ matches      | under_review |     1
+ protocols    | approved     |    35
+ protocols    | disputed     |     1
+ protocols    | draft        |     1
+ protocols    | sent         |     1
+ tournaments  | cancelled    |     1
+ tournaments  | draft        |     1
+ tournaments  | finished     |     5
+ tournaments  | in_progress  |     1
+ tournaments  | registration |     1
+(18 rows)
+
+== C1 число голов в событиях совпадает со счётом протокола (автогол засчитывается сопернику)
+ violations 
+------------
+          0
+(1 row)
+
+== C2 событие только для игрока из состава одной из команд матча
+ violations 
+------------
+          0
+(1 row)
+
+== C3 игрок не заявлен за две команды одного турнира (бизнес-правило 4)
+ violations 
+------------
+          0
+(1 row)
+
+== C4 утверждённый протокол подтверждён обеими командами, оспоренный имеет спор
+ violations 
+------------
+          0
+(1 row)
+
+== C5 статус матча согласован со статусом протокола
+ violations 
+------------
+          0
+(1 row)
+
+== C6 турнирная таблица совпадает с пересчётом по утверждённым протоколам
+ violations 
+------------
+          0
+(1 row)
+
+== C7 даты матчей лежат в пределах сроков турнира
+ violations 
+------------
+          0
+(1 row)
+

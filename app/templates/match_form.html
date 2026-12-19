@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Новый матч{% endblock %}
+{% block content %}
+<h1>Новый матч</h1>
+<p class="sub">Турнир «{{ t.name }}» · FR-04, FR-05. Пересечения по времени команд и судьи, сроки турнира и одобренные заявки проверяет триггер trg_matches_schedule_check.</p>
+<div class="panel form">
+  <form method="post">
+    <div class="row">
+      <div class="field"><label for="home">Хозяева</label>
+        <select id="home" name="home"><option value="">выберите…</option>{% for tm in teams %}<option value="{{ tm.team_id }}" {{ 'selected' if v.home == tm.team_id|string }}>{{ tm.name }}</option>{% endfor %}</select></div>
+      <div class="field"><label for="away">Гости</label>
+        <select id="away" name="away"><option value="">выберите…</option>{% for tm in teams %}<option value="{{ tm.team_id }}" {{ 'selected' if v.away == tm.team_id|string }}>{{ tm.name }}</option>{% endfor %}</select></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="scheduled_at">Дата и время</label>
+        <input type="datetime-local" id="scheduled_at" name="scheduled_at" value="{{ v.scheduled_at or '' }}"></div>
+      <div class="field"><label for="round_no">Тур</label>
+        <input type="number" id="round_no" name="round_no" min="1" value="{{ v.round_no or '' }}"></div>
+    </div>
+    <div class="field"><label for="venue">Площадка</label>
+      <input type="text" id="venue" name="venue" value="{{ v.venue or '' }}" maxlength="150"></div>
+    <div class="field"><label for="referee">Судья</label>
+      <select id="referee" name="referee"><option value="">выберите…</option>{% for r in referees %}<option value="{{ r.referee_id }}" {{ 'selected' if v.referee == r.referee_id|string }}>{{ r.full_name }} ({{ r.qualification }})</option>{% endfor %}</select></div>
+    <button class="btn" type="submit">Добавить в календарь</button>
+    <a class="btn ghost" href="{{ url_for('tournament', tid=t.tournament_id) }}">Отмена</a>
+  </form>
+</div>
+{% endblock %}

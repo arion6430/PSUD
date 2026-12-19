@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Заявка {{ a.team }}{% endblock %}
+{% block content %}
+<h1>Заявка команды «{{ a.team }}» <span class="badge b-{{ a.status }}" style="vertical-align: middle">{{ STATUS.application[a.status] }}</span></h1>
+<p class="sub">Турнир <a href="{{ url_for('tournament', tid=a.tournament_id, tab='apps') }}">«{{ a.tournament }}»</a> · подана {{ a.submitted_at|dt }}</p>
+<div class="grid2" style="grid-template-columns: 3fr 2fr">
+  <div class="panel">
+    <h2>Состав ({{ roster|length }})</h2>
+    <table>
+      <tr><th class="num">№</th><th>Игрок</th><th>Амплуа</th>{% if user.role != 'referee' %}<th>Дата рождения</th>{% endif %}{% if mine %}<th></th>{% endif %}</tr>
+      {% for r in roster %}
+      <tr><td class="num">
+          {% if mine and a.status in ('draft', 'submitted') %}
+          <form class="inline" method="post" action="{{ url_for('roster_number', aid=a.application_id, pid=r.player_id) }}">
+            <input type="number" name="shirt_number" value="{{ r.shirt_number }}" style="width:64px">
+            <button class="btn small ghost">ок</button></form>
+          {% else %}{{ r.shirt_number }}{% endif %}</td>
+        <td>{{ r.full_name }}</td><td>{{ r.position or '—' }}</td>
+        {% if user.role != 'referee' %}<td>{{ r.birth_date|d }}</td>{% endif %}
+        {% if mine %}<td><a class="btn small danger" href="{{ url_for('roster_delete', aid=a.application_id, pid=r.player_id) }}">Исключить</a></td>{% endif %}</tr>
+      {% else %}<tr><td colspan="5" class="empty">Состав пуст</td></tr>{% endfor %}
+    </table>
+    {% if mine and a.status == 'approved' %}<p class="hint">Заявка одобрена организатором: по регламенту состав больше не меняется (кнопка оставлена, чтобы показать, что запрет действует в СУБД).</p>{% endif %}
+  </div>
+  {% if mine and candidates %}
+  <div class="panel">
+    <h2>Добавить игрока</h2>
+    <form method="post" action="{{ url_for('roster_add', aid=a.application_id) }}">
+      <div class="field"><label for="player_id">Игрок</label>
+        <select id="player_id" name="player_id"><option value="">выберите…</option>
+          {% for p in candidates %}<option value="{{ p.player_id }}">{{ p.full_name }}{% if p.position %}, {{ p.position }}{% endif %}{% if p.played_for_team %} (играл за команду){% endif %}</option>{% endfor %}
+        </select></div>
+      <div class="field"><label for="shirt_number">Игровой номер</label>
+        <input type="number" id="shirt_number" name="shirt_number" min="1" max="99"></div>
+      <button class="btn" type="submit">Добавить</button>
+    </form>
+    <p class="hint">В списке нет игроков, уже заявленных другой командой этого турнира (бизнес-правило 4).</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

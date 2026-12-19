@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Подача заявки{% endblock %}
+{% block content %}
+<h1>Заявка на турнир «{{ t.name }}»</h1>
+<p class="sub">Отметьте игроков и укажите их номера. Заявка подаётся процедурой sp_submit_application: она проверяет приём заявок, размер состава (не менее 5 игроков) и создаёт заявку вместе с составом.</p>
+<div class="panel">
+  <form method="post">
+    <table>
+      <tr><th style="width:40px"></th><th>Игрок</th><th>Амплуа</th><th>Игровой номер</th></tr>
+      {% for p in candidates %}
+      <tr><td><input type="checkbox" name="p{{ p.player_id }}" {{ 'checked' if p.player_id in chosen }}></td>
+        <td>{{ p.full_name }}{% if p.played_for_team %} <span class="badge">играл за команду</span>{% endif %}</td>
+        <td>{{ p.position or '—' }}</td>
+        <td><input type="number" name="n{{ p.player_id }}" min="1" max="99" style="width:80px" value="{{ chosen.get(p.player_id) or '' }}"></td></tr>
+      {% endfor %}
+    </table>
+    <p><button class="btn" type="submit">Подать заявку</button>
+      <a class="btn ghost" href="{{ url_for('tournament', tid=t.tournament_id) }}">Отмена</a></p>
+  </form>
+</div>
+{% endblock %}

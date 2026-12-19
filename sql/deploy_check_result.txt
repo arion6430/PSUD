@@ -1,0 +1,17 @@
+== чистое развёртывание: новая база ligasport, deploy.sql с ON_ERROR_STOP
+deploy exit code: 0
+== повторное развёртывание поверх существующей базы
+redeploy exit code: 0
+== объекты базы после развёртывания
+tables | functions | procedures | trigger_functions | triggers | policies | roles
+14 | 5 | 6 | 6 | 10 | 17 | 16
+(1 row)
+== подключение под учётной записью капитана (проверка пароля scram-sha-256)
+current_user | session_user | team_id | team
+cap_gusev | cap_gusev | 4 | Атлант
+(1 row)
+== подключение с неверным паролем
+psql: error: connection to server at "localhost" (::1), port 55432 failed: FATAL:  password authentication failed for user "cap_gusev"
+== учётная запись кластера без прикладной роли
+psql: error: connection to server at "localhost" (::1), port 55432 failed: FATAL:  permission denied for database "ligasport"
+DETAIL:  User does not have CONNECT privilege.

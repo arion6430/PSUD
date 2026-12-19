@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}{{ m.home }} – {{ m.away }}{% endblock %}
+{% block content %}
+<p class="muted" style="margin:0 0 4px"><a href="{{ url_for('tournament', tid=m.tournament_id) }}">← {{ m.tournament }}</a> · тур {{ m.round_no }}</p>
+<h1>{{ m.home }} – {{ m.away }} <span class="badge b-{{ m.status }}" style="vertical-align: middle">{{ STATUS.match[m.status] }}</span></h1>
+<p class="sub">{{ m.scheduled_at|dt }} · {{ m.venue }} · судья {{ m.referee }}{% if m.postpone_reason %} · <i>{{ m.postpone_reason }}</i>{% endif %}</p>
+
+<div class="grid2" style="grid-template-columns: 3fr 2fr">
+  <div>
+    <div class="panel">
+      <div class="toolbar" style="justify-content: space-between"><h2 style="margin:0">Протокол матча</h2>
+        {% if p %}<span class="badge b-{{ p.status }}">{{ STATUS.protocol[p.status] }}</span>{% endif %}</div>
+      {% if not p %}
+        <p class="empty">Протокол ещё не создан.</p>
+        {% if own_ref and m.status in ('scheduled', 'played') %}
+        <form method="post" action="{{ url_for('protocol_create', mid=m.match_id) }}"><button class="btn">Создать протокол</button></form>
+        {% endif %}
+      {% else %}
+        {% if own_ref and p.status == 'draft' %}
+        <form method="post" action="{{ url_for('protocol_score', pid=p.protocol_id) }}" class="toolbar" style="justify-content:center">
+          <input type="hidden" name="match_id" value="{{ m.match_id }}">
+          <div><label>{{ m.home }}</label><input type="number" name="home_score" value="{{ p.home_score }}" min="0" style="width:80px"></div>
+          <div class="score">:</div>
+          <div><label>{{ m.away }}</label><input type="number" name="away_score" value="{{ p.away_score }}" min="0" style="width:80px"></div>
+          <button class="btn ghost">Сохранить счёт</button>
+        </form>
+        {% else %}
+        <div class="score">{{ p.home_score }} : {{ p.away_score }}</div>
+        {% endif %}
+        <table>
+          <tr><th class="num">Мин.</th><th>Событие</th><th>Игрок</th><th>Команда</th><th>Комментарий</th>{% if own_ref and p.status == 'draft' %}<th></th>{% endif %}</tr>
+          {% for e in events %}
+          <tr><td class="num">{{ e.minute }}'</td><td>{{ EVENTS[e.event_type] }}</td><td>{{ e.full_name }}</td>
+            <td class="muted">{{ e.team }}</td><td class="muted">{{ e.comment or '' }}</td>
+            {% if own_ref and p.status == 'draft' %}<td><a class="btn small danger" href="{{ url_for('event_delete', eid=e.event_id) }}">Удалить</a></td>{% endif %}</tr>
+          {% else %}<tr><td colspan="6" class="empty">Событий нет</td></tr>{% endfor %}
+        </table>
+      {% endif %}
+    </div>
+
+    {% if own_ref and p and p.status == 'draft' %}
+    <div class="panel">
+      <h2>Добавить событие</h2>
+      <form method="post" action="{{ url_for('event_add', pid=p.protocol_id) }}">
+        <input type="hidden" name="match_id" value="{{ m.match_id }}">
+        <div class="row">
+          <div class="field"><label for="player_id">Игрок</label>
+            <select id="player_id" name="player_id"><option value="">выберите…</option>
+              {% for pl in players %}<option value="{{ pl.player_id }}">{{ pl.team }}: №{{ pl.shirt_number }} {{ pl.full_name }}</option>{% endfor %}</select></div>
+          <div class="field" style="flex:.6"><label for="event_type">Событие</label>
+            <select id="event_type" name="event_type">{% for k, n in EVENTS.items() %}<option value="{{ k }}">{{ n }}</option>{% endfor %}</select></div>
+          <div class="field" style="flex:.3"><label for="minute">Минута</label><input type="number" id="minute" name="minute" min="0" max="150"></div>
+        </div>
+        <div class="field"><label for="comment">Комментарий</label><input type="text" id="comment" name="comment" maxlength="500"></div>
+        <button class="btn">Добавить событие</button>
+      </form>
+      <form method="post" action="{{ url_for('protocol_send', pid=p.protocol_id) }}" style="margin-top:14px; border-top:1px solid var(--line); padding-top:14px">
+        <input type="hidden" name="match_id" value="{{ m.match_id }}">
+        <button class="btn">Отправить протокол командам</button>
+        <span class="hint">Процедура sp_send_protocol проверит, что счёт совпадает с голами в событиях.</span>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+
+  <div>
+    {% if p %}
+    <div class="panel">
+      <h2>Решения команд</h2>
+      <table>
+        {% for c in confirmations %}
+        <tr><td>{{ c.team }}</td><td><span class="badge b-{{ c.decision }}">{{ 'подтвердила' if c.decision == 'confirmed' else 'оспорила' }}</span>
+          {% if c.comment %}<div class="muted" style="font-size:13px">{{ c.comment }}</div>{% endif %}</td></tr>
+        {% else %}<tr><td class="empty">Решений пока нет</td></tr>{% endfor %}
+      </table>
+      {% if can_decide %}
+      <form method="post" action="{{ url_for('protocol_decision', pid=p.protocol_id) }}" style="margin-top:12px">
+        <input type="hidden" name="match_id" value="{{ m.match_id }}">
+        <div class="field"><label for="comment">Обоснование (обязательно при оспаривании)</label>
+          <textarea id="comment" name="comment" rows="2" maxlength="500"></textarea></div>
+        <button class="btn" name="decision" value="confirmed">Подтвердить протокол</button>
+        <button class="btn danger" name="decision" value="disputed">Оспорить</button>
+      </form>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if own_org and p and p.status == 'disputed' %}
+    <div class="panel">
+      <h2>Рассмотрение спора</h2>
+      <p class="muted" style="margin-top:0">Протокол оспорен. Утвердите зафиксированный результат или верните протокол судье на исправление.</p>
+      <form method="post" action="{{ url_for('protocol_resolve', pid=p.protocol_id) }}">
+        <input type="hidden" name="match_id" value="{{ m.match_id }}">
+        <div class="field"><label for="resolve_comment">Обоснование решения *</label>
+          <textarea id="resolve_comment" name="comment" rows="2" maxlength="500"></textarea></div>
+        <button class="btn" name="decision" value="uphold">Утвердить результат</button>
+        <button class="btn danger" name="decision" value="return">Вернуть судье</button>
+      </form>
+    </div>
+    {% endif %}
+
+    {% if own_org %}
+    <div class="panel">
+      <h2>Управление матчем</h2>
+      <form method="post" action="{{ url_for('match_referee', mid=m.match_id) }}" class="toolbar">
+        <div style="flex:1"><label for="referee_id">Судья матча</label>
+          <select id="referee_id" name="referee_id" style="width:100%">{% for r in referees %}<option value="{{ r.referee_id }}" {{ 'selected' if r.referee_id == m.referee_id }}>{{ r.full_name }}</option>{% endfor %}</select></div>
+        <button class="btn ghost">Назначить</button>
+      </form>
+      {% if m.status in ('scheduled', 'postponed') %}
+      <a class="btn" href="{{ url_for('match_reschedule', mid=m.match_id) }}">Перенести или отменить</a>
+      {% endif %}
+    </div>
+    <div class="panel">
+      <h2>История статусов</h2>
+      <table>
+        {% for h in history %}
+        <tr><td style="font-size:13px">{{ h.changed_at|dt }}<br><span class="muted">{{ h.changed_by }}</span></td>
+          <td style="font-size:13px">{{ 'Матч' if h.entity_type == 'match' else 'Протокол' }}:
+            {{ STATUS[h.entity_type][h.old_status] }} → <b>{{ STATUS[h.entity_type][h.new_status] }}</b>
+            {% if h.comment %}<div class="muted">{{ h.comment }}</div>{% endif %}</td></tr>
+        {% else %}<tr><td class="empty">Изменений статуса пока не было</td></tr>{% endfor %}
+      </table>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

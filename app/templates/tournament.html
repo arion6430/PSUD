@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}{{ t.name }}{% endblock %}
+{% block content %}
+<div class="toolbar" style="justify-content: space-between; align-items: start">
+  <div>
+    <h1>{{ t.name }} <span class="badge b-{{ t.status }}" style="vertical-align: middle">{{ STATUS.tournament[t.status] }}</span></h1>
+    <p class="sub">{{ t.sport }}, {{ FORMATS[t.format] }} формат · {{ t.start_date|d }} – {{ t.end_date|d }} ·
+      организатор {{ t.organizer }}{% if t.registration_open %} · <b>приём заявок открыт</b>{% endif %}</p>
+  </div>
+  <div>
+    {% if own %}
+      <a class="btn ghost" href="{{ url_for('tournament_edit', tid=t.tournament_id) }}">Редактировать</a>
+      <a class="btn" href="{{ url_for('match_new', tid=t.tournament_id) }}">Добавить матч</a>
+    {% elif user.role == 'captain' and t.registration_open and t.status == 'registration' and not my_app %}
+      <a class="btn" href="{{ url_for('apply', tid=t.tournament_id) }}">Подать заявку</a>
+    {% elif my_app %}
+      <a class="btn ghost" href="{{ url_for('application', aid=my_app.application_id) }}">Заявка команды: {{ STATUS.application[my_app.status] }}</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="tabs">
+  {% for key, title in [('calendar', 'Календарь'), ('table', 'Турнирная таблица'), ('scorers', 'Бомбардиры'), ('apps', 'Заявки'), ('summary', 'Итоги')] %}
+  <a href="{{ url_for('tournament', tid=t.tournament_id, tab=key) }}" class="{{ 'active' if tab == key }}">{{ title }}</a>
+  {% endfor %}
+</div>
+
+{% if tab == 'calendar' %}
+<div class="panel">
+  <table>
+    <tr><th>Тур</th><th>Начало</th><th>Хозяева</th><th class="num">Счёт</th><th>Гости</th><th>Судья</th><th>Статус</th></tr>
+    {% for m in matches %}
+    <tr><td>{{ m.round_no }}</td><td>{{ m.scheduled_at|dt }}</td>
+      <td><a href="{{ url_for('match', mid=m.match_id) }}">{{ m.home }}</a></td>
+      <td class="num">{% if m.home_score is not none %}<b>{{ m.home_score }}:{{ m.away_score }}</b>{% else %}<span class="muted">–</span>{% endif %}</td>
+      <td><a href="{{ url_for('match', mid=m.match_id) }}">{{ m.away }}</a></td>
+      <td>{{ m.referee }}</td>
+      <td><span class="badge b-{{ m.status }}">{{ STATUS.match[m.status] }}</span></td></tr>
+    {% else %}<tr><td colspan="7" class="empty">Календарь ещё не сформирован</td></tr>{% endfor %}
+  </table>
+</div>
+{% elif tab == 'table' %}
+<div class="panel">
+  <div class="toolbar" style="justify-content: space-between; margin-bottom: 8px">
+    <p class="muted" style="margin:0">Формируется функцией fn_tournament_table по утверждённым протоколам: 3 очка за победу, 1 за ничью.</p>
+    {% if own %}<form method="post" action="{{ url_for('tournament_recalc', tid=t.tournament_id) }}"><button class="btn ghost small">Пересчитать таблицу</button></form>{% endif %}
+  </div>
+  <table>
+    <tr><th>Место</th><th>Команда</th><th class="num">И</th><th class="num">В</th><th class="num">Н</th><th class="num">П</th><th class="num">Мячи</th><th class="num">Разница</th><th class="num">Очки</th></tr>
+    {% for r in table %}
+    <tr><td>{{ r.place }}</td><td>{{ r.team }}</td><td class="num">{{ r.played }}</td><td class="num">{{ r.won }}</td>
+      <td class="num">{{ r.drawn }}</td><td class="num">{{ r.lost }}</td><td class="num">{{ r.goals_for }}:{{ r.goals_against }}</td>
+      <td class="num">{{ r.goal_diff }}</td><td class="num"><b>{{ r.points }}</b></td></tr>
+    {% else %}<tr><td colspan="9" class="empty">В турнире нет одобренных заявок</td></tr>{% endfor %}
+  </table>
+</div>
+{% elif tab == 'scorers' %}
+<div class="panel">
+  <table>
+    <tr><th>Игрок</th><th>Команда</th><th class="num">Голы</th><th class="num">Передачи</th><th class="num">ЖК</th><th class="num">КК</th></tr>
+    {% for s in scorers %}
+    <tr><td>{{ s.player }}</td><td>{{ s.team }}</td><td class="num"><b>{{ s.goals }}</b></td><td class="num">{{ s.assists }}</td>
+      <td class="num">{{ s.yellow_cards }}</td><td class="num">{{ s.red_cards }}</td></tr>
+    {% else %}<tr><td colspan="6" class="empty">Голов в утверждённых матчах пока нет</td></tr>{% endfor %}
+  </table>
+</div>
+{% elif tab == 'summary' %}
+<div class="panel">
+  <h2>Итоговый отчёт по турниру</h2>
+  <p class="muted" style="margin-top:0">FR-12: показатели рассчитываются по утверждённым протоколам на момент просмотра.</p>
+  <div class="kv">
+    <div>Статус турнира</div><div><span class="badge b-{{ t.status }}">{{ STATUS.tournament[t.status] }}</span></div>
+    <div>Команд-участниц</div><div>{{ summary.teams }}</div>
+    <div>Матчей утверждено</div><div>{{ summary.approved_matches }} из {{ summary.total_matches }}{% if summary.upcoming %} (предстоит {{ summary.upcoming }}){% endif %}</div>
+    <div>Забито голов</div><div>{{ summary.goals }}{% if summary.avg_goals %}, в среднем {{ summary.avg_goals }} за матч{% endif %}</div>
+    <div>Карточки</div><div>жёлтых {{ summary.yellow }}, красных {{ summary.red }}</div>
+    <div>Лидер таблицы</div><div>{{ summary.leader or '—' }}</div>
+    <div>Лучший бомбардир</div><div>{{ summary.top_scorer or '—' }}</div>
+    <div>Самый результативный матч</div><div>{{ summary.biggest or '—' }}</div>
+  </div>
+</div>
+<div class="grid2">
+  <div class="panel"><h2>Турнирная таблица</h2>
+    <table><tr><th>Место</th><th>Команда</th><th class="num">И</th><th class="num">Очки</th></tr>
+      {% for r in table %}<tr><td>{{ r.place }}</td><td>{{ r.team }}</td><td class="num">{{ r.played }}</td><td class="num"><b>{{ r.points }}</b></td></tr>
+      {% else %}<tr><td colspan="4" class="empty">Нет одобренных заявок</td></tr>{% endfor %}</table></div>
+  <div class="panel"><h2>Лучшие бомбардиры</h2>
+    <table><tr><th>Игрок</th><th>Команда</th><th class="num">Голы</th></tr>
+      {% for s in scorers[:5] %}<tr><td>{{ s.player }}</td><td>{{ s.team }}</td><td class="num">{{ s.goals }}</td></tr>
+      {% else %}<tr><td colspan="3" class="empty">Голов пока нет</td></tr>{% endfor %}</table></div>
+</div>
+{% else %}
+<div class="panel">
+  <table>
+    <tr><th>Команда</th><th>Подана</th><th class="num">Игроков</th><th>Статус</th>{% if own %}<th>Решение организатора</th>{% endif %}</tr>
+    {% for a in apps %}
+    <tr><td><a href="{{ url_for('application', aid=a.application_id) }}">{{ a.team }}</a></td>
+      <td>{{ a.submitted_at|dt }}</td><td class="num">{{ a.players }}</td>
+      <td><span class="badge b-{{ a.status }}">{{ STATUS.application[a.status] }}</span></td>
+      {% if own %}<td>{% if a.status == 'submitted' %}
+        <form class="inline" method="post" action="{{ url_for('application_review', aid=a.application_id) }}">
+          <input type="hidden" name="back" value="{{ request.full_path }}">
+          <button class="btn small" name="status" value="approved">Одобрить</button>
+          <button class="btn small danger" name="status" value="rejected">Отклонить</button>
+        </form>{% else %}<span class="muted">—</span>{% endif %}</td>{% endif %}</tr>
+    {% else %}<tr><td colspan="5" class="empty">Заявок нет</td></tr>{% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Турниры{% endblock %}
+{% block content %}
+<h1>Турниры</h1>
+<p class="sub">Календарь, результаты и заявки любительских турниров лиги</p>
+<div class="panel">
+  <form class="toolbar" method="get">
+    <div><label for="q">Поиск по названию</label><input type="text" id="q" name="q" value="{{ q }}" placeholder="например, кубок"></div>
+    <div><label for="status">Статус</label>
+      <select id="status" name="status"><option value="">все</option>
+        {% for k, v in STATUS.tournament.items() %}<option value="{{ k }}" {{ 'selected' if k == status }}>{{ v }}</option>{% endfor %}
+      </select></div>
+    <div><label for="sport">Вид спорта</label>
+      <select id="sport" name="sport"><option value="">все</option>
+        {% for s in sports %}<option {{ 'selected' if s == sport }}>{{ s }}</option>{% endfor %}
+      </select></div>
+    <button class="btn" type="submit">Найти</button>
+    <a class="btn ghost" href="{{ url_for('tournaments') }}">Сбросить</a>
+    {% if user.role == 'organizer' %}<span style="flex:1"></span><a class="btn" href="{{ url_for('tournament_new') }}">Создать турнир</a>{% endif %}
+  </form>
+  <table>
+    <tr><th>Турнир</th><th>Вид спорта</th><th>Формат</th><th>Сроки</th><th>Организатор</th><th class="num">Команд</th><th>Статус</th></tr>
+    {% for t in rows %}
+    <tr><td><a href="{{ url_for('tournament', tid=t.tournament_id) }}">{{ t.name }}</a></td>
+      <td>{{ t.sport }}</td><td>{{ FORMATS[t.format] }}</td>
+      <td>{{ t.start_date|d }} – {{ t.end_date|d }}</td><td>{{ t.organizer }}</td>
+      <td class="num">{{ t.teams }}</td>
+      <td><span class="badge b-{{ t.status }}">{{ STATUS.tournament[t.status] }}</span></td></tr>
+    {% else %}<tr><td colspan="7" class="empty">Турниры по заданным условиям не найдены</td></tr>{% endfor %}
+  </table>
+  <p class="hint">Найдено: {{ rows|length }}</p>
+</div>
+{% endblock %}

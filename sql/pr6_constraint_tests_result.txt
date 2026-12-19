@@ -1,0 +1,108 @@
+[OK] T01 организатор, судья, игроки
+INSERT 0 1
+INSERT 0 1
+INSERT 0 3
+[ERR] T02 UNIQUE: повторный email организатора
+psql:pr6_constraint_tests.sql:17: ERROR:  duplicate key value violates unique constraint "uq_organizers_email"
+DETAIL:  Key (email)=(ivanov@liga.ru) already exists.
+[ERR] T03 CHECK: некорректный телефон
+psql:pr6_constraint_tests.sql:20: ERROR:  new row for relation "organizers" violates check constraint "ck_organizers_phone"
+DETAIL:  Failing row contains (3, Петров Иван, abc, petrov@liga.ru, null).
+[ERR] T04 NOT NULL: судья без квалификации
+psql:pr6_constraint_tests.sql:23: ERROR:  null value in column "qualification" of relation "referees" violates not-null constraint
+DETAIL:  Failing row contains (2, Без категории, +7 900 000-00-01, nocat@liga.ru, null).
+[OK] T05 турнир с корректными датами
+INSERT 0 1
+[ERR] T06 CHECK: дата окончания раньше даты начала
+psql:pr6_constraint_tests.sql:31: ERROR:  new row for relation "tournaments" violates check constraint "ck_tournaments_dates"
+DETAIL:  Failing row contains (2, 1, Осенний кубок, футбол, round_robin, 2027-10-01, 2027-09-01, f, draft).
+[ERR] T07 FK: несуществующий организатор
+psql:pr6_constraint_tests.sql:35: ERROR:  insert or update on table "tournaments" violates foreign key constraint "fk_tournaments_organizer"
+DETAIL:  Key (organizer_id)=(999) is not present in table "organizers".
+[ERR] T08 CHECK: недопустимый формат турнира
+psql:pr6_constraint_tests.sql:39: ERROR:  new row for relation "tournaments" violates check constraint "ck_tournaments_format"
+DETAIL:  Failing row contains (4, 1, Летний кубок, футбол, swiss, 2027-06-01, 2027-06-20, f, draft).
+[OK] T09 две команды с разными капитанами
+INSERT 0 2
+[ERR] T10 UNIQUE: игрок капитан двух команд
+psql:pr6_constraint_tests.sql:45: ERROR:  duplicate key value violates unique constraint "uq_teams_captain"
+DETAIL:  Key (captain_player_id)=(1) already exists.
+[ERR] T11 UNIQUE: повторное название команды
+psql:pr6_constraint_tests.sql:48: ERROR:  duplicate key value violates unique constraint "uq_teams_name"
+DETAIL:  Key (name)=(Стрела) already exists.
+[OK] T12 заявки команд на турнир
+INSERT 0 2
+[ERR] T13 UNIQUE: повторная заявка команды на тот же турнир
+psql:pr6_constraint_tests.sql:54: ERROR:  duplicate key value violates unique constraint "uq_applications_tournament_team"
+DETAIL:  Key (tournament_id, team_id)=(1, 1) already exists.
+[OK] T14 состав заявки
+INSERT 0 3
+[ERR] T15 UNIQUE: повторный игровой номер в одной заявке
+psql:pr6_constraint_tests.sql:60: ERROR:  duplicate key value violates unique constraint "uq_roster_shirt_number"
+DETAIL:  Key (application_id, shirt_number)=(2, 4) already exists.
+[ERR] T16 CHECK: игровой номер вне диапазона 1..99
+psql:pr6_constraint_tests.sql:63: ERROR:  new row for relation "roster_entries" violates check constraint "ck_roster_shirt_number"
+DETAIL:  Failing row contains (2, 3, 150).
+[OK] T17 матч
+INSERT 0 1
+[ERR] T18 CHECK: команда играет сама с собой
+psql:pr6_constraint_tests.sql:71: ERROR:  new row for relation "matches" violates check constraint "ck_matches_teams_differ"
+DETAIL:  Failing row contains (2, 1, 1, 1, 1, 2027-03-17 18:00:00+03, Стадион Юность, 2, scheduled, null).
+[ERR] T19 UNIQUE: команда хозяев занята в это же время
+psql:pr6_constraint_tests.sql:75: ERROR:  duplicate key value violates unique constraint "uq_matches_home_time"
+DETAIL:  Key (home_team_id, scheduled_at)=(1, 2027-03-10 18:00:00+03) already exists.
+[ERR] T20 CHECK: перенос матча без указания причины
+psql:pr6_constraint_tests.sql:78: ERROR:  new row for relation "matches" violates check constraint "ck_matches_reason"
+DETAIL:  Failing row contains (1, 1, 1, 1, 2, 2027-03-10 18:00:00+03, Стадион Юность, 1, postponed, null).
+[OK] T21 перенос матча с причиной
+UPDATE 1
+UPDATE 1
+[OK] T22 протокол и событие
+INSERT 0 1
+INSERT 0 1
+[ERR] T23 CHECK: отрицательный счёт
+psql:pr6_constraint_tests.sql:89: ERROR:  new row for relation "protocols" violates check constraint "ck_protocols_scores"
+DETAIL:  Failing row contains (1, 1, 2, -1, sent, 2026-10-27 19:20:26.02699+03).
+[ERR] T24 UNIQUE: второй протокол для того же матча
+psql:pr6_constraint_tests.sql:92: ERROR:  duplicate key value violates unique constraint "uq_protocols_match"
+DETAIL:  Key (match_id)=(1) already exists.
+[ERR] T25 CHECK: минута события вне диапазона
+psql:pr6_constraint_tests.sql:95: ERROR:  new row for relation "match_events" violates check constraint "ck_events_minute"
+DETAIL:  Failing row contains (2, 1, 1, goal, 200, null).
+[OK] T26 подтверждение протокола командой
+INSERT 0 1
+[ERR] T27 CHECK: оспаривание без комментария
+psql:pr6_constraint_tests.sql:101: ERROR:  new row for relation "protocol_confirmations" violates check constraint "ck_confirmations_dispute_comment"
+DETAIL:  Failing row contains (2, 1, 2, disputed, null, 2026-10-27 19:20:26.037221+03).
+[ERR] T28 UNIQUE: повторное подтверждение той же командой
+psql:pr6_constraint_tests.sql:104: ERROR:  duplicate key value violates unique constraint "uq_confirmations_protocol_team"
+DETAIL:  Key (protocol_id, team_id)=(1, 1) already exists.
+[OK] T29 агрегаты
+INSERT 0 1
+INSERT 0 1
+[ERR] T30 FK: статистика игрока, отсутствующего в составе заявки
+psql:pr6_constraint_tests.sql:111: ERROR:  insert or update on table "player_stats" violates foreign key constraint "fk_player_stats_roster"
+DETAIL:  Key (application_id, player_id)=(2, 1) is not present in table "roster_entries".
+[ERR] T31 RESTRICT: удаление турнира, на который ссылаются заявки и матчи
+psql:pr6_constraint_tests.sql:114: ERROR:  update or delete on table "tournaments" violates RESTRICT setting of foreign key constraint "fk_applications_tournament" on table "applications"
+DETAIL:  Key (tournament_id)=(1) is referenced from table "applications".
+[ERR] T32 RESTRICT: удаление игрока, на которого ссылаются команда, состав и события
+psql:pr6_constraint_tests.sql:117: ERROR:  update or delete on table "players" violates RESTRICT setting of foreign key constraint "fk_teams_captain" on table "teams"
+DETAIL:  Key (player_id)=(1) is referenced from table "teams".
+[OK] T33 CASCADE: удаление черновика заявки удаляет её состав
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ roster_rows_before 
+--------------------
+                  1
+(1 row)
+
+DELETE 1
+ roster_rows_after 
+-------------------
+                 0
+(1 row)
+
+Очистка тестовых данных
+TRUNCATE TABLE

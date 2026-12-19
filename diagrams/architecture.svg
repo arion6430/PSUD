@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 860" font-family="Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#000" stroke-width="1.3"/></marker></defs>
+<rect x="0" y="0" width="1500" height="860" fill="#ffffff"/>
+<circle cx="140" cy="60" r="16" fill="#fff" stroke="#000000" stroke-width="1.5"/>
+<line x1="140" y1="76" x2="140" y2="118" stroke="#000" stroke-width="1.5"/>
+<line x1="118" y1="92" x2="162" y2="92" stroke="#000" stroke-width="1.5"/>
+<line x1="140" y1="118" x2="124" y2="145" stroke="#000" stroke-width="1.5"/>
+<line x1="140" y1="118" x2="156" y2="145" stroke="#000" stroke-width="1.5"/>
+<text x="140" y="170" text-anchor="middle" font-size="14" >Организатор</text>
+<text x="140" y="188" text-anchor="middle" font-size="12" font-style="italic">org_*</text>
+<circle cx="310" cy="60" r="16" fill="#fff" stroke="#000000" stroke-width="1.5"/>
+<line x1="310" y1="76" x2="310" y2="118" stroke="#000" stroke-width="1.5"/>
+<line x1="288" y1="92" x2="332" y2="92" stroke="#000" stroke-width="1.5"/>
+<line x1="310" y1="118" x2="294" y2="145" stroke="#000" stroke-width="1.5"/>
+<line x1="310" y1="118" x2="326" y2="145" stroke="#000" stroke-width="1.5"/>
+<text x="310" y="170" text-anchor="middle" font-size="14" >Судья</text>
+<text x="310" y="188" text-anchor="middle" font-size="12" font-style="italic">ref_*</text>
+<circle cx="480" cy="60" r="16" fill="#fff" stroke="#000000" stroke-width="1.5"/>
+<line x1="480" y1="76" x2="480" y2="118" stroke="#000" stroke-width="1.5"/>
+<line x1="458" y1="92" x2="502" y2="92" stroke="#000" stroke-width="1.5"/>
+<line x1="480" y1="118" x2="464" y2="145" stroke="#000" stroke-width="1.5"/>
+<line x1="480" y1="118" x2="496" y2="145" stroke="#000" stroke-width="1.5"/>
+<text x="480" y="170" text-anchor="middle" font-size="14" >Капитан</text>
+<text x="480" y="188" text-anchor="middle" font-size="12" font-style="italic">cap_*</text>
+<rect x="60" y="215" width="560" height="140" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="340" y="245" text-anchor="middle" font-size="15" font-weight="bold">Клиентский уровень: веб-браузер</text>
+<text x="340" y="275" text-anchor="middle" font-size="13" >Chrome, Edge (NFR-04)</text>
+<text x="340" y="292" text-anchor="middle" font-size="13" >HTML-страницы, формы, вкладки турнира</text>
+<text x="340" y="309" text-anchor="middle" font-size="13" >сеанс: случайный токен в cookie</text>
+<line x1="140" y1="192" x2="140" y2="215" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="310" y1="192" x2="310" y2="215" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="480" y1="192" x2="480" y2="215" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="60" y="420" width="560" height="300" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="340" y="450" text-anchor="middle" font-size="15" font-weight="bold">Уровень приложения: Python 3.11, Flask 3</text>
+<rect x="85" y="475" width="245" height="95" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="207" y="501" text-anchor="middle" font-size="14" font-weight="bold">app.py</text>
+<text x="207" y="527" text-anchor="middle" font-size="12" >маршруты экранов,</text>
+<text x="207" y="543" text-anchor="middle" font-size="12" >пользовательские операции</text>
+<rect x="350" y="475" width="245" height="95" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="472" y="501" text-anchor="middle" font-size="14" font-weight="bold">templates/*.html</text>
+<text x="472" y="527" text-anchor="middle" font-size="12" >шаблоны Jinja2:</text>
+<text x="472" y="543" text-anchor="middle" font-size="12" >15 экранов</text>
+<rect x="85" y="590" width="245" height="95" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="207" y="616" text-anchor="middle" font-size="14" font-weight="bold">db.py</text>
+<text x="207" y="642" text-anchor="middle" font-size="12" >соединение psycopg2,</text>
+<text x="207" y="658" text-anchor="middle" font-size="12" >транзакции, перевод ошибок</text>
+<rect x="350" y="590" width="245" height="95" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="472" y="616" text-anchor="middle" font-size="14" font-weight="bold">config.py</text>
+<text x="472" y="642" text-anchor="middle" font-size="12" >параметры подключения</text>
+<text x="472" y="658" text-anchor="middle" font-size="12" >(env / settings.ini)</text>
+<line x1="340" y1="355" x2="340" y2="420" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="330" y1="420" x2="330" y2="355" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="350" y="393" text-anchor="start" font-size="12" font-style="italic">HTTP: GET-запросы, отправка форм (POST)</text>
+<rect x="800" y="215" width="640" height="505" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1120" y="245" text-anchor="middle" font-size="15" font-weight="bold">Уровень данных: PostgreSQL 18, база ligasport</text>
+<rect x="825" y="270" width="285" height="125" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="967" y="298" text-anchor="middle" font-size="14" font-weight="bold">Таблицы (14)</text>
+<text x="967" y="326" text-anchor="middle" font-size="12" >турниры, команды, игроки, заявки,</text>
+<text x="967" y="342" text-anchor="middle" font-size="12" >матчи, протоколы, события,</text>
+<text x="967" y="358" text-anchor="middle" font-size="12" >статистика, журнал статусов</text>
+<rect x="1130" y="270" width="285" height="125" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1272" y="298" text-anchor="middle" font-size="14" font-weight="bold">Представления (3)</text>
+<text x="1272" y="326" text-anchor="middle" font-size="12" >v_match_calendar, v_open_protocols,</text>
+<text x="1272" y="342" text-anchor="middle" font-size="12" >v_player_stats</text>
+<text x="1272" y="358" text-anchor="middle" font-size="12" >(security_invoker)</text>
+<rect x="825" y="415" width="285" height="125" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="967" y="443" text-anchor="middle" font-size="14" font-weight="bold">Функции и процедуры</text>
+<text x="967" y="471" text-anchor="middle" font-size="12" >5 функций, 6 процедур</text>
+<text x="967" y="487" text-anchor="middle" font-size="12" >SECURITY DEFINER:</text>
+<text x="967" y="503" text-anchor="middle" font-size="12" >заявка, протокол, спор, перенос</text>
+<rect x="1130" y="415" width="285" height="125" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1272" y="443" text-anchor="middle" font-size="14" font-weight="bold">Триггеры (10)</text>
+<text x="1272" y="471" text-anchor="middle" font-size="12" >переходы статусов, журнал,</text>
+<text x="1272" y="487" text-anchor="middle" font-size="12" >состав, события, расписание,</text>
+<text x="1272" y="503" text-anchor="middle" font-size="12" >сроки турнира</text>
+<rect x="825" y="560" width="285" height="125" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="967" y="588" text-anchor="middle" font-size="14" font-weight="bold">Роли и права</text>
+<text x="967" y="616" text-anchor="middle" font-size="12" >league_organizer, league_referee,</text>
+<text x="967" y="632" text-anchor="middle" font-size="12" >league_captain; 13 учётных</text>
+<text x="967" y="648" text-anchor="middle" font-size="12" >записей; GRANT / REVOKE</text>
+<rect x="1130" y="560" width="285" height="125" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1272" y="588" text-anchor="middle" font-size="14" font-weight="bold">Политики RLS (17)</text>
+<text x="1272" y="616" text-anchor="middle" font-size="12" >изменения только своих</text>
+<text x="1272" y="632" text-anchor="middle" font-size="12" >турниров, матчей,</text>
+<text x="1272" y="648" text-anchor="middle" font-size="12" >заявок команды</text>
+<line x1="620" y1="590" x2="800" y2="590" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="800" y1="610" x2="620" y2="610" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="710" y="545" text-anchor="middle" font-size="12" font-style="italic">psycopg2: соединение</text>
+<text x="710" y="561" text-anchor="middle" font-size="12" font-style="italic">под учётной записью</text>
+<text x="710" y="577" text-anchor="middle" font-size="12" font-style="italic">пользователя</text>
+<text x="710" y="640" text-anchor="middle" font-size="12" font-style="italic">SELECT / INSERT / UPDATE /</text>
+<text x="710" y="656" text-anchor="middle" font-size="12" font-style="italic">DELETE, CALL процедур;</text>
+<text x="710" y="672" text-anchor="middle" font-size="12" font-style="italic">ошибки SQLSTATE</text>
+<rect x="60" y="760" width="430" height="80" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="275" y="790" text-anchor="middle" font-size="13" >Скрипты развёртывания sql/01–07, deploy.sql</text>
+<text x="275" y="807" text-anchor="middle" font-size="13" >резервное копирование pg_dump / pg_restore</text>
+<rect x="535" y="760" width="430" height="80" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="750" y="790" text-anchor="middle" font-size="13" >Открытый набор StatsBomb Open Data</text>
+<text x="750" y="807" text-anchor="middle" font-size="13" >tools/import_statsbomb.py → 02b_open_data.sql</text>
+<rect x="1010" y="760" width="430" height="80" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="1225" y="790" text-anchor="middle" font-size="13" >Тесты: run_tests.py (35 тест-кейсов),</text>
+<text x="1225" y="807" text-anchor="middle" font-size="13" >gui_scenarios.py (Playwright)</text>
+<line x1="275" y1="760" x2="900" y2="721" stroke="#000" stroke-width="1.5" stroke-dasharray="7,5" marker-end="url(#arr)"/>
+<line x1="750" y1="760" x2="1000" y2="721" stroke="#000" stroke-width="1.5" stroke-dasharray="7,5" marker-end="url(#arr)"/>
+<line x1="1225" y1="760" x2="1225" y2="721" stroke="#000" stroke-width="1.5" stroke-dasharray="7,5" marker-end="url(#arr)"/>
+</svg>
