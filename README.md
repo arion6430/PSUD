@@ -50,7 +50,6 @@ diagrams/       bpmn, uml_use_case, uml_class, er_model (.svg и .png, акту�
 data/statsbomb/ исходные файлы открытого набора (календарь, составы, отобранные события)
 kr/             исходники курсовой работы (сборка: bash kr/make.sh → report_kr.docx)
 tools/          сборка отчётов .md в .docx по нормоконтролю; import_statsbomb.py — генерация 02b_open_data.sql
-archive/        промежуточные версии отчётов и первая редакция ТЗ
 report_pr*.md   отчёты по практическим работам (report_pr1_13 — сводный)
 ```
 

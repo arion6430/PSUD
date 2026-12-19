@@ -36,6 +36,9 @@ def anchor(rid, n, name):
 
 def main(path):
     path = Path(path)
+    if not all((HERE / f).exists() for f, _ in SCANS):
+        print("insert_scans: сканов титула и задания нет, первый лист остаётся пустым")
+        return
     with zipfile.ZipFile(path) as z:
         files = {n: z.read(n) for n in z.namelist()}
     doc = files["word/document.xml"].decode("utf-8")

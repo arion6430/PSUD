@@ -2,7 +2,7 @@
 import re, shutil, sys, tempfile, zipfile
 
 path = sys.argv[1]
-line = sys.argv[2] if len(sys.argv) > 2 else "310"
+line = sys.argv[2] if len(sys.argv) > 2 else "300"
 tmp = tempfile.mktemp(suffix=".docx")
 with zipfile.ZipFile(path) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
     for item in zin.infolist():
